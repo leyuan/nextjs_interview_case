@@ -5,12 +5,6 @@ import { redirect } from "next/navigation";
 import { SubmitButton } from "./SubmitButton";
 import { submitFeedback } from "@/lib/api";
 
-/**
- * Feedback form component.
- *
- * Users report: Sometimes submitting succeeds (200 response) but the page
- * doesn't redirect to /dashboard
- */
 export function Form() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -23,9 +17,6 @@ export function Form() {
     const result = await submitFeedback({ name, email, message });
 
     if (result.success) {
-      // BUG #2: redirect() from next/navigation cannot be used in client components
-      // It only works in Server Components or Server Actions
-      // Should use useRouter().push() instead
       redirect("/dashboard");
     } else {
       setError(result.error || "Something went wrong");

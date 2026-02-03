@@ -10,15 +10,7 @@ interface SubmitResult {
   id?: string;
 }
 
-/**
- * Submits feedback to the API.
- *
- * Note: This function doesn't handle network errors properly.
- * If fetch() itself throws (e.g., network offline), the error propagates up.
- */
 export async function submitFeedback(data: FeedbackData): Promise<SubmitResult> {
-  // BUG #3: No try-catch around fetch
-  // If the network fails, this throws and the caller might not handle it
   const response = await fetch("/api/submit", {
     method: "POST",
     headers: {

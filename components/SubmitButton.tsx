@@ -6,20 +6,12 @@ interface SubmitButtonProps {
   onSubmit: () => Promise<void>;
 }
 
-/**
- * A button component that handles form submission with loading state.
- *
- * Known issue reported by QA:
- * - Sometimes the button stays in "Submitting..." state even after the request completes
- */
 export function SubmitButton({ onSubmit }: SubmitButtonProps) {
   const [loading, setLoading] = useState(false);
 
   const handleClick = async () => {
     setLoading(true);
     await onSubmit();
-    // BUG #1: No finally block - if onSubmit throws, loading state never resets
-    // BUG #2: No error handling at all
     setLoading(false);
   };
 
